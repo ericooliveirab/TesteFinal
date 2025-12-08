@@ -15,159 +15,160 @@ partial class Form1
 
     private void InitializeComponent()
     {
-        this.txtId = new System.Windows.Forms.TextBox();
-        this.txtTexto = new System.Windows.Forms.TextBox();
-        this.lblId = new System.Windows.Forms.Label();
-        this.lblTexto = new System.Windows.Forms.Label();
-        this.btnCriar = new System.Windows.Forms.Button();
-        this.btnEditar = new System.Windows.Forms.Button();
-        this.btnExcluir = new System.Windows.Forms.Button();
-        this.dataGridView1 = new System.Windows.Forms.DataGridView();
-        this.groupBox1 = new System.Windows.Forms.GroupBox();
-        this.groupBox2 = new System.Windows.Forms.GroupBox();
-        ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-        this.groupBox1.SuspendLayout();
-        this.groupBox2.SuspendLayout();
-        this.SuspendLayout();
+        txtId = new TextBox();
+        txtTexto = new TextBox();
+        lblId = new Label();
+        lblTexto = new Label();
+        btnCriar = new Button();
+        btnEditar = new Button();
+        btnExcluir = new Button();
+        dataGridView1 = new DataGridView();
+        groupBox1 = new GroupBox();
+        groupBox2 = new GroupBox();
+        ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+        groupBox1.SuspendLayout();
+        groupBox2.SuspendLayout();
+        SuspendLayout();
         // 
         // txtId
         // 
-        this.txtId.Font = new System.Drawing.Font("Segoe UI", 10F);
-        this.txtId.Location = new System.Drawing.Point(20, 45);
-        this.txtId.Name = "txtId";
-        this.txtId.Size = new System.Drawing.Size(150, 25);
-        this.txtId.TabIndex = 0;
+        txtId.Font = new Font("Segoe UI", 10F);
+        txtId.Location = new Point(20, 45);
+        txtId.Name = "txtId";
+        txtId.Size = new Size(150, 25);
+        txtId.TabIndex = 0;
         // 
         // txtTexto
         // 
-        this.txtTexto.Font = new System.Drawing.Font("Segoe UI", 10F);
-        this.txtTexto.Location = new System.Drawing.Point(20, 105);
-        this.txtTexto.Name = "txtTexto";
-        this.txtTexto.Size = new System.Drawing.Size(300, 25);
-        this.txtTexto.TabIndex = 1;
+        txtTexto.Font = new Font("Segoe UI", 10F);
+        txtTexto.Location = new Point(20, 105);
+        txtTexto.Name = "txtTexto";
+        txtTexto.Size = new Size(300, 25);
+        txtTexto.TabIndex = 1;
         // 
         // lblId
         // 
-        this.lblId.AutoSize = true;
-        this.lblId.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.lblId.Location = new System.Drawing.Point(20, 22);
-        this.lblId.Name = "lblId";
-        this.lblId.Size = new System.Drawing.Size(100, 19);
-        this.lblId.TabIndex = 2;
-        this.lblId.Text = "ID (Numerico):";
+        lblId.AutoSize = true;
+        lblId.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        lblId.Location = new Point(20, 22);
+        lblId.Name = "lblId";
+        lblId.Size = new Size(68, 19);
+        lblId.TabIndex = 2;
+        lblId.Text = "Numero:";
+        lblId.Click += lblId_Click;
         // 
         // lblTexto
         // 
-        this.lblTexto.AutoSize = true;
-        this.lblTexto.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.lblTexto.Location = new System.Drawing.Point(20, 82);
-        this.lblTexto.Name = "lblTexto";
-        this.lblTexto.Size = new System.Drawing.Size(50, 19);
-        this.lblTexto.TabIndex = 3;
-        this.lblTexto.Text = "Texto:";
+        lblTexto.AutoSize = true;
+        lblTexto.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        lblTexto.Location = new Point(20, 82);
+        lblTexto.Name = "lblTexto";
+        lblTexto.Size = new Size(50, 19);
+        lblTexto.TabIndex = 3;
+        lblTexto.Text = "Texto:";
         // 
         // btnCriar
         // 
-        this.btnCriar.BackColor = System.Drawing.Color.FromArgb(46, 204, 113);
-        this.btnCriar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnCriar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnCriar.ForeColor = System.Drawing.Color.White;
-        this.btnCriar.Location = new System.Drawing.Point(20, 150);
-        this.btnCriar.Name = "btnCriar";
-        this.btnCriar.Size = new System.Drawing.Size(95, 40);
-        this.btnCriar.TabIndex = 2;
-        this.btnCriar.Text = "Criar";
-        this.btnCriar.UseVisualStyleBackColor = false;
-        this.btnCriar.Click += new System.EventHandler(this.btnCriar_Click);
+        btnCriar.BackColor = Color.FromArgb(46, 204, 113);
+        btnCriar.FlatStyle = FlatStyle.Flat;
+        btnCriar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnCriar.ForeColor = Color.White;
+        btnCriar.Location = new Point(20, 150);
+        btnCriar.Name = "btnCriar";
+        btnCriar.Size = new Size(95, 40);
+        btnCriar.TabIndex = 2;
+        btnCriar.Text = "Criar";
+        btnCriar.UseVisualStyleBackColor = false;
+        btnCriar.Click += btnCriar_Click;
         // 
         // btnEditar
         // 
-        this.btnEditar.BackColor = System.Drawing.Color.FromArgb(52, 152, 219);
-        this.btnEditar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnEditar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnEditar.ForeColor = System.Drawing.Color.White;
-        this.btnEditar.Location = new System.Drawing.Point(125, 150);
-        this.btnEditar.Name = "btnEditar";
-        this.btnEditar.Size = new System.Drawing.Size(95, 40);
-        this.btnEditar.TabIndex = 3;
-        this.btnEditar.Text = "Editar";
-        this.btnEditar.UseVisualStyleBackColor = false;
-        this.btnEditar.Click += new System.EventHandler(this.btnEditar_Click);
+        btnEditar.BackColor = Color.FromArgb(52, 152, 219);
+        btnEditar.FlatStyle = FlatStyle.Flat;
+        btnEditar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnEditar.ForeColor = Color.White;
+        btnEditar.Location = new Point(125, 150);
+        btnEditar.Name = "btnEditar";
+        btnEditar.Size = new Size(95, 40);
+        btnEditar.TabIndex = 3;
+        btnEditar.Text = "Editar";
+        btnEditar.UseVisualStyleBackColor = false;
+        btnEditar.Click += btnEditar_Click;
         // 
         // btnExcluir
         // 
-        this.btnExcluir.BackColor = System.Drawing.Color.FromArgb(231, 76, 60);
-        this.btnExcluir.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnExcluir.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnExcluir.ForeColor = System.Drawing.Color.White;
-        this.btnExcluir.Location = new System.Drawing.Point(230, 150);
-        this.btnExcluir.Name = "btnExcluir";
-        this.btnExcluir.Size = new System.Drawing.Size(95, 40);
-        this.btnExcluir.TabIndex = 4;
-        this.btnExcluir.Text = "Excluir";
-        this.btnExcluir.UseVisualStyleBackColor = false;
-        this.btnExcluir.Click += new System.EventHandler(this.btnExcluir_Click);
+        btnExcluir.BackColor = Color.FromArgb(231, 76, 60);
+        btnExcluir.FlatStyle = FlatStyle.Flat;
+        btnExcluir.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnExcluir.ForeColor = Color.White;
+        btnExcluir.Location = new Point(230, 150);
+        btnExcluir.Name = "btnExcluir";
+        btnExcluir.Size = new Size(95, 40);
+        btnExcluir.TabIndex = 4;
+        btnExcluir.Text = "Excluir";
+        btnExcluir.UseVisualStyleBackColor = false;
+        btnExcluir.Click += btnExcluir_Click;
         // 
         // dataGridView1
         // 
-        this.dataGridView1.AllowUserToAddRows = false;
-        this.dataGridView1.AllowUserToDeleteRows = false;
-        this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
-        this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        this.dataGridView1.Location = new System.Drawing.Point(20, 30);
-        this.dataGridView1.Name = "dataGridView1";
-        this.dataGridView1.ReadOnly = true;
-        this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-        this.dataGridView1.Size = new System.Drawing.Size(500, 300);
-        this.dataGridView1.TabIndex = 5;
-        this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
+        dataGridView1.AllowUserToAddRows = false;
+        dataGridView1.AllowUserToDeleteRows = false;
+        dataGridView1.BackgroundColor = Color.White;
+        dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dataGridView1.Location = new Point(20, 30);
+        dataGridView1.Name = "dataGridView1";
+        dataGridView1.ReadOnly = true;
+        dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        dataGridView1.Size = new Size(500, 300);
+        dataGridView1.TabIndex = 5;
+        dataGridView1.CellClick += dataGridView1_CellClick;
         // 
         // groupBox1
         // 
-        this.groupBox1.Controls.Add(this.txtId);
-        this.groupBox1.Controls.Add(this.lblId);
-        this.groupBox1.Controls.Add(this.btnExcluir);
-        this.groupBox1.Controls.Add(this.lblTexto);
-        this.groupBox1.Controls.Add(this.btnEditar);
-        this.groupBox1.Controls.Add(this.txtTexto);
-        this.groupBox1.Controls.Add(this.btnCriar);
-        this.groupBox1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.groupBox1.Location = new System.Drawing.Point(20, 20);
-        this.groupBox1.Name = "groupBox1";
-        this.groupBox1.Size = new System.Drawing.Size(350, 210);
-        this.groupBox1.TabIndex = 6;
-        this.groupBox1.TabStop = false;
-        this.groupBox1.Text = "Cadastro";
+        groupBox1.Controls.Add(txtId);
+        groupBox1.Controls.Add(lblId);
+        groupBox1.Controls.Add(btnExcluir);
+        groupBox1.Controls.Add(lblTexto);
+        groupBox1.Controls.Add(btnEditar);
+        groupBox1.Controls.Add(txtTexto);
+        groupBox1.Controls.Add(btnCriar);
+        groupBox1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        groupBox1.Location = new Point(20, 20);
+        groupBox1.Name = "groupBox1";
+        groupBox1.Size = new Size(350, 210);
+        groupBox1.TabIndex = 6;
+        groupBox1.TabStop = false;
+        groupBox1.Text = "Cadastro";
         // 
         // groupBox2
         // 
-        this.groupBox2.Controls.Add(this.dataGridView1);
-        this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.groupBox2.Location = new System.Drawing.Point(20, 250);
-        this.groupBox2.Name = "groupBox2";
-        this.groupBox2.Size = new System.Drawing.Size(540, 350);
-        this.groupBox2.TabIndex = 7;
-        this.groupBox2.TabStop = false;
-        this.groupBox2.Text = "Lista de Cadastros";
+        groupBox2.Controls.Add(dataGridView1);
+        groupBox2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        groupBox2.Location = new Point(20, 250);
+        groupBox2.Name = "groupBox2";
+        groupBox2.Size = new Size(540, 350);
+        groupBox2.TabIndex = 7;
+        groupBox2.TabStop = false;
+        groupBox2.Text = "Lista de Cadastros";
         // 
         // Form1
         // 
-        this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.BackColor = System.Drawing.Color.FromArgb(236, 240, 241);
-        this.ClientSize = new System.Drawing.Size(584, 621);
-        this.Controls.Add(this.groupBox2);
-        this.Controls.Add(this.groupBox1);
-        this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-        this.MaximizeBox = false;
-        this.Name = "Form1";
-        this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.Text = "Sistema de Cadastro - PostgreSQL";
-        ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-        this.groupBox1.ResumeLayout(false);
-        this.groupBox1.PerformLayout();
-        this.groupBox2.ResumeLayout(false);
-        this.ResumeLayout(false);
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(236, 240, 241);
+        ClientSize = new Size(584, 621);
+        Controls.Add(groupBox2);
+        Controls.Add(groupBox1);
+        FormBorderStyle = FormBorderStyle.FixedSingle;
+        MaximizeBox = false;
+        Name = "Form1";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "Sistema de Cadastro - PostgreSQL";
+        ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+        groupBox1.ResumeLayout(false);
+        groupBox1.PerformLayout();
+        groupBox2.ResumeLayout(false);
+        ResumeLayout(false);
     }
 
     private System.Windows.Forms.TextBox txtId;

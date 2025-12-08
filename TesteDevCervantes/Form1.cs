@@ -6,6 +6,7 @@ namespace TesteDevCervantes;
 public partial class Form1 : Form
 {
     private readonly CadastroRepository _repository = new();
+    private int? _idSelecionado = null; // Guarda o ID selecionado para editar/excluir
 
     public Form1()
     {
@@ -18,14 +19,6 @@ public partial class Form1 : Form
         try
         {
             // Validação básica
-            if (string.IsNullOrWhiteSpace(txtId.Text))
-            {
-                MessageBox.Show("O campo ID é obrigatório!", "Atenção",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtId.Focus();
-                return;
-            }
-
             if (string.IsNullOrWhiteSpace(txtTexto.Text))
             {
                 MessageBox.Show("O campo Texto é obrigatório!", "Atenção",
@@ -34,27 +27,38 @@ public partial class Form1 : Form
                 return;
             }
 
-            // Cria objeto
+            // Valida o campo Numero
+            if (string.IsNullOrWhiteSpace(txtId.Text))
+            {
+                MessageBox.Show("O campo Número é obrigatório!", "Atenção",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtId.Focus();
+                return;
+            }
+
+            if (!int.TryParse(txtId.Text, out int numero))
+            {
+                MessageBox.Show("O campo Número deve ser um número válido!", "Erro",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtId.Focus();
+                return;
+            }
+
+            // Cria objeto (ID não é passado, o banco gera)
             var cadastro = new CadastroCoisa
             {
-                Id = int.Parse(txtId.Text),
-                Texto = txtTexto.Text
+                Texto = txtTexto.Text,
+                Numero = numero
             };
 
             // Salva no banco
-            await _repository.Criar(cadastro);
+            var novoId = await _repository.Criar(cadastro);
 
-            MessageBox.Show("Cadastro criado com sucesso!", "Sucesso",
+            MessageBox.Show($"Cadastro criado com sucesso!\nID gerado: {novoId}", "Sucesso",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             LimparCampos();
             await CarregarDados();
-        }
-        catch (FormatException)
-        {
-            MessageBox.Show("O ID deve ser um número válido!", "Erro",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
-            txtId.Focus();
         }
         catch (Exception ex)
         {
@@ -67,9 +71,10 @@ public partial class Form1 : Form
     {
         try
         {
-            if (string.IsNullOrWhiteSpace(txtId.Text))
+            // Verifica se há um cadastro selecionado
+            if (_idSelecionado == null)
             {
-                MessageBox.Show("Selecione um cadastro para editar!", "Atenção",
+                MessageBox.Show("Selecione um cadastro na lista para editar!", "Atenção",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -82,10 +87,27 @@ public partial class Form1 : Form
                 return;
             }
 
+            if (string.IsNullOrWhiteSpace(txtId.Text))
+            {
+                MessageBox.Show("O campo Número é obrigatório!", "Atenção",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtId.Focus();
+                return;
+            }
+
+            if (!int.TryParse(txtId.Text, out int numero))
+            {
+                MessageBox.Show("O campo Número deve ser um número válido!", "Erro",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtId.Focus();
+                return;
+            }
+
             var cadastro = new CadastroCoisa
             {
-                Id = int.Parse(txtId.Text),
-                Texto = txtTexto.Text
+                Id = _idSelecionado.Value, // Usa o ID selecionado (não muda)
+                Texto = txtTexto.Text,
+                Numero = numero
             };
 
             await _repository.Atualizar(cadastro);
@@ -107,24 +129,22 @@ public partial class Form1 : Form
     {
         try
         {
-            if (string.IsNullOrWhiteSpace(txtId.Text))
+            if (_idSelecionado == null)
             {
                 MessageBox.Show("Selecione um cadastro para excluir!", "Atenção",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            int id = int.Parse(txtId.Text);
-
             var confirmacao = MessageBox.Show(
-                $"Deseja realmente excluir o cadastro {id}?",
+                $"Deseja realmente excluir o cadastro ID {_idSelecionado}?",
                 "Confirmação",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
 
             if (confirmacao == DialogResult.Yes)
             {
-                await _repository.Deletar(id);
+                await _repository.Deletar(_idSelecionado.Value);
 
                 MessageBox.Show("Cadastro excluído com sucesso!", "Sucesso",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -150,7 +170,13 @@ public partial class Form1 : Form
             // Configura largura das colunas
             if (dataGridView1.Columns.Count > 0)
             {
-                dataGridView1.Columns["Id"].Width = 80;
+                // Oculta a coluna ID
+                dataGridView1.Columns["Id"].Visible = false;
+
+                dataGridView1.Columns["Numero"].HeaderText = "Número";
+                dataGridView1.Columns["Numero"].Width = 100;
+
+                dataGridView1.Columns["Texto"].HeaderText = "Texto";
                 dataGridView1.Columns["Texto"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             }
         }
@@ -166,6 +192,7 @@ public partial class Form1 : Form
         txtId.Clear();
         txtTexto.Clear();
         txtId.Focus();
+        _idSelecionado = null; // Limpa a seleção
     }
 
     private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -173,8 +200,24 @@ public partial class Form1 : Form
         if (e.RowIndex >= 0)
         {
             DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
-            txtId.Text = row.Cells["Id"].Value?.ToString();
+
+            // Guarda o ID do registro selecionado (não mostra no campo)
+            var idValue = row.Cells["Id"].Value?.ToString();
+            if (!string.IsNullOrEmpty(idValue))
+            {
+                _idSelecionado = int.Parse(idValue);
+            }
+
+            // Preenche o campo Numero (editável)
+            txtId.Text = row.Cells["Numero"].Value?.ToString();
+
+            // Preenche o campo Texto (editável)
             txtTexto.Text = row.Cells["Texto"].Value?.ToString();
         }
+    }
+
+    private void lblId_Click(object sender, EventArgs e)
+    {
+        // Método vazio
     }
 }
