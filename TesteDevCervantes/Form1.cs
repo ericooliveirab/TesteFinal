@@ -5,7 +5,7 @@ namespace TesteDevCervantes;
 
 public partial class Form1 : Form
 {
-    private readonly CadastroRepository _repository = new();
+    private readonly Database _repository = new();
     private int? _idSelecionado = null; // Guarda o ID selecionado para editar/excluir
 
     public Form1()
@@ -45,7 +45,7 @@ public partial class Form1 : Form
             }
 
             // Cria objeto (ID não é passado, o banco gera)
-            var cadastro = new CadastroCoisa
+            var cadastro = new Cadastro
             {
                 Texto = txtTexto.Text,
                 Numero = numero
@@ -103,7 +103,7 @@ public partial class Form1 : Form
                 return;
             }
 
-            var cadastro = new CadastroCoisa
+            var cadastro = new Cadastro
             {
                 Id = _idSelecionado.Value, // Usa o ID selecionado (não muda)
                 Texto = txtTexto.Text,

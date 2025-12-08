@@ -3,7 +3,7 @@
 /// <summary>
 /// Representa um cadastro no sistema
 /// </summary>
-public class CadastroCoisa
+public class Cadastro
 {
     public int Id { get; set; }
     public string? Texto { get; set; }
