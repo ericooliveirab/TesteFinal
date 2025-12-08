@@ -171,13 +171,13 @@ public partial class Form1 : Form
             if (dataGridView1.Columns.Count > 0)
             {
                 // Oculta a coluna ID
-                dataGridView1.Columns["Id"].Visible = false;
+                dataGridView1.Columns["Id"]!.Visible = false;
 
-                dataGridView1.Columns["Numero"].HeaderText = "Número";
-                dataGridView1.Columns["Numero"].Width = 100;
+                dataGridView1.Columns["Numero"]!.HeaderText = "Número";
+                dataGridView1.Columns["Numero"]!.Width = 100;
 
-                dataGridView1.Columns["Texto"].HeaderText = "Texto";
-                dataGridView1.Columns["Texto"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                dataGridView1.Columns["Texto"]!.HeaderText = "Texto";
+                dataGridView1.Columns["Texto"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             }
         }
         catch (Exception ex)
