@@ -1,11 +1,8 @@
 ﻿using Npgsql;
 using Dapper;
 
-namespace TesteDevCervantes;
+namespace TesteDevCervantes; 
 
-/// <summary>
-/// Responsável por acessar o banco de dados PostgreSQL
-/// </summary>
 public class Database
 {
     private readonly string _connectionString =
@@ -13,33 +10,20 @@ public class Database
 
     /// <summary>
     /// Cria um novo cadastro no banco
-    /// O ID é gerado automaticamente pelo banco
     /// </summary>
     public async Task<int> Criar(Cadastro cadastro)
     {
         using var conn = new NpgsqlConnection(_connectionString);
         await conn.OpenAsync();
-        try
-        {
-            // Não passa o ID - o banco gera automaticamente
-            var novoId = await conn.ExecuteScalarAsync<int>(
-                "INSERT INTO cadastro (texto, numero) VALUES (@Texto, @Numero) RETURNING id",
-                new { cadastro.Texto, cadastro.Numero });
 
-            cadastro.Id = novoId; // Atualiza o objeto com o ID gerado
-            return novoId;
-        }
-        catch (PostgresException ex)
-        {
-            if (ex.SqlState == "23502")
-                throw new Exception("Todos os campos são obrigatórios!");
-            throw;
-        }
+        var novoId = await conn.ExecuteScalarAsync<int>(
+            "INSERT INTO cadastro (texto, numero) VALUES (@Texto, @Numero) RETURNING id",cadastro);
+        cadastro.Id = novoId;
+        return novoId;
     }
 
     /// <summary>
     /// Atualiza um cadastro existente (texto e numero)
-    /// O ID NÃO pode ser alterado
     /// </summary>
     public async Task Atualizar(Cadastro cadastro)
     {
@@ -80,31 +64,5 @@ public class Database
             "SELECT id, texto, numero FROM cadastro ORDER BY id");
 
         return cadastros.ToList();
-    }
-
-    /// <summary>
-    /// Busca um cadastro específico por ID
-    /// </summary>
-    public async Task<Cadastro?> BuscarPorId(int id)
-    {
-        using var conn = new NpgsqlConnection(_connectionString);
-        await conn.OpenAsync();
-        var cadastro = await conn.QueryFirstOrDefaultAsync<Cadastro>(
-            "SELECT id, texto, numero FROM cadastro WHERE id = @Id",
-            new { Id = id });
-
-        return cadastro;
-    }
-
-    /// <summary>
-    /// Verifica se um cadastro existe
-    /// </summary>
-    public async Task<bool> Existe(int id)
-    {
-        using var conn = new NpgsqlConnection(_connectionString);
-        await conn.OpenAsync();
-        return await conn.ExecuteScalarAsync<bool>(
-            "SELECT EXISTS(SELECT 1 FROM cadastro WHERE id = @Id)",
-            new { Id = id });
     }
 }

@@ -15,7 +15,7 @@ partial class Form1
 
     private void InitializeComponent()
     {
-        txtId = new TextBox();
+        txtNum = new TextBox();
         txtTexto = new TextBox();
         lblId = new Label();
         lblTexto = new Label();
@@ -30,13 +30,13 @@ partial class Form1
         groupBox2.SuspendLayout();
         SuspendLayout();
         // 
-        // txtId
+        // txtNum
         // 
-        txtId.Font = new Font("Segoe UI", 10F);
-        txtId.Location = new Point(20, 45);
-        txtId.Name = "txtId";
-        txtId.Size = new Size(150, 25);
-        txtId.TabIndex = 0;
+        txtNum.Font = new Font("Segoe UI", 10F);
+        txtNum.Location = new Point(20, 45);
+        txtNum.Name = "txtNum";
+        txtNum.Size = new Size(150, 25);
+        txtNum.TabIndex = 0;
         // 
         // txtTexto
         // 
@@ -55,7 +55,7 @@ partial class Form1
         lblId.Size = new Size(68, 19);
         lblId.TabIndex = 2;
         lblId.Text = "Numero:";
-        lblId.Click += lblId_Click;
+       
         // 
         // lblTexto
         // 
@@ -125,7 +125,7 @@ partial class Form1
         // 
         // groupBox1
         // 
-        groupBox1.Controls.Add(txtId);
+        groupBox1.Controls.Add(txtNum);
         groupBox1.Controls.Add(lblId);
         groupBox1.Controls.Add(btnExcluir);
         groupBox1.Controls.Add(lblTexto);
@@ -171,7 +171,7 @@ partial class Form1
         ResumeLayout(false);
     }
 
-    private System.Windows.Forms.TextBox txtId;
+    private System.Windows.Forms.TextBox txtNum;
     private System.Windows.Forms.TextBox txtTexto;
     private System.Windows.Forms.Label lblId;
     private System.Windows.Forms.Label lblTexto;

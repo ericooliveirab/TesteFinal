@@ -6,7 +6,7 @@ namespace TesteDevCervantes;
 public partial class Form1 : Form
 {
     private readonly Database _repository = new();
-    private int? _idSelecionado = null; // Guarda o ID selecionado para editar/excluir
+    private int? _idSelecionado = null;
 
     public Form1()
     {
@@ -17,41 +17,29 @@ public partial class Form1 : Form
     private async void btnCriar_Click(object sender, EventArgs e)
     {
         try
+
         {
-            // Validação básica
-            if (string.IsNullOrWhiteSpace(txtTexto.Text))
+            bool valoresValidos = ValidaTxtBox();
+            if (!valoresValidos)
             {
-                MessageBox.Show("O campo Texto é obrigatório!", "Atenção",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtTexto.Focus();
                 return;
             }
 
-            // Valida o campo Numero
-            if (string.IsNullOrWhiteSpace(txtId.Text))
-            {
-                MessageBox.Show("O campo Número é obrigatório!", "Atenção",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtId.Focus();
-                return;
-            }
+            
 
-            if (!int.TryParse(txtId.Text, out int numero))
+            if (!int.TryParse(txtNum.Text, out int numero))
             {
                 MessageBox.Show("O campo Número deve ser um número válido!", "Erro",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
-                txtId.Focus();
+                txtNum.Focus();
                 return;
             }
-
-            // Cria objeto (ID não é passado, o banco gera)
             var cadastro = new Cadastro
             {
                 Texto = txtTexto.Text,
                 Numero = numero
             };
 
-            // Salva no banco
             var novoId = await _repository.Criar(cadastro);
 
             MessageBox.Show($"Cadastro criado com sucesso!\nID gerado: {novoId}", "Sucesso",
@@ -67,11 +55,12 @@ public partial class Form1 : Form
         }
     }
 
+   
+
     private async void btnEditar_Click(object sender, EventArgs e)
     {
         try
         {
-            // Verifica se há um cadastro selecionado
             if (_idSelecionado == null)
             {
                 MessageBox.Show("Selecione um cadastro na lista para editar!", "Atenção",
@@ -79,33 +68,23 @@ public partial class Form1 : Form
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(txtTexto.Text))
+            bool valoresValidos = ValidaTxtBox();
+            if (!valoresValidos)
             {
-                MessageBox.Show("O campo Texto é obrigatório!", "Atenção",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtTexto.Focus();
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(txtId.Text))
-            {
-                MessageBox.Show("O campo Número é obrigatório!", "Atenção",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtId.Focus();
-                return;
-            }
-
-            if (!int.TryParse(txtId.Text, out int numero))
+            if (!int.TryParse(txtNum.Text, out int numero))
             {
                 MessageBox.Show("O campo Número deve ser um número válido!", "Erro",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
-                txtId.Focus();
+                txtNum.Focus();
                 return;
             }
 
             var cadastro = new Cadastro
             {
-                Id = _idSelecionado.Value, // Usa o ID selecionado (não muda)
+                Id = _idSelecionado.Value,
                 Texto = txtTexto.Text,
                 Numero = numero
             };
@@ -167,10 +146,10 @@ public partial class Form1 : Form
             var cadastros = await _repository.ListarTodos();
             dataGridView1.DataSource = cadastros;
 
-            // Configura largura das colunas
+           
             if (dataGridView1.Columns.Count > 0)
             {
-                // Oculta a coluna ID
+            
                 dataGridView1.Columns["Id"]!.Visible = false;
 
                 dataGridView1.Columns["Numero"]!.HeaderText = "Número";
@@ -189,10 +168,10 @@ public partial class Form1 : Form
 
     private void LimparCampos()
     {
-        txtId.Clear();
+        txtNum.Clear();
         txtTexto.Clear();
-        txtId.Focus();
-        _idSelecionado = null; // Limpa a seleção
+        txtNum.Focus();
+        _idSelecionado = null;
     }
 
     private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -201,23 +180,36 @@ public partial class Form1 : Form
         {
             DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
 
-            // Guarda o ID do registro selecionado (não mostra no campo)
-            var idValue = row.Cells["Id"].Value?.ToString();
-            if (!string.IsNullOrEmpty(idValue))
+           
+            var idLinhaSelecionada = row.Cells["Id"].Value?.ToString();
+            if (!string.IsNullOrEmpty(idLinhaSelecionada))
             {
-                _idSelecionado = int.Parse(idValue);
+                _idSelecionado = int.Parse(idLinhaSelecionada);
             }
+            txtNum.Text = row.Cells["Numero"].Value?.ToString();
 
-            // Preenche o campo Numero (editável)
-            txtId.Text = row.Cells["Numero"].Value?.ToString();
-
-            // Preenche o campo Texto (editável)
             txtTexto.Text = row.Cells["Texto"].Value?.ToString();
         }
     }
-
-    private void lblId_Click(object sender, EventArgs e)
+    private bool ValidaTxtBox()
     {
-        // Método vazio
+        if (string.IsNullOrWhiteSpace(txtTexto.Text))
+        {
+            MessageBox.Show("O campo Texto é obrigatório!", "Atenção",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            txtTexto.Focus();
+            return false;
+
+        }
+        if (string.IsNullOrWhiteSpace(txtNum.Text))
+        {
+            MessageBox.Show("O campo Número é obrigatório!", "Atenção",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            txtNum.Focus();
+            return false;
+        }
+
+        return true;
     }
+
 }
